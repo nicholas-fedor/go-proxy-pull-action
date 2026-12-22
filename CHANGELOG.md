@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.53] - 2026-12-22
 
 ### Added
 
@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update actions/setup-go action to v7.1.0 by @renovate[bot] in [#284](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/284)
+- Rebuild dist/index.js by @github-actions[bot] in [#286](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/286)
 - Resolve dependency audit findings by @nicholas-fedor in [#281](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/281)
 - Correct invalid config and automerge behavior by @nicholas-fedor in [#278](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/278)
 - Update github/codeql-action action to v4.39.1 by @renovate[bot] in [#275](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/275)
@@ -586,7 +588,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Compare Releases
 
-- [unreleased](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.52...HEAD)
+- [1.1.53](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.52...v1.1.53)
 - [1.1.52](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.51...v1.1.52)
 - [1.1.51](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.50...v1.1.51)
 - [1.1.50](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.49...v1.1.50)
