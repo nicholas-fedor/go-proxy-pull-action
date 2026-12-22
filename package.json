@@ -37,6 +37,7 @@
     "semantic-release": "25.0.9"
   },
   "overrides": {
+    "@semantic-release/npm": "file:./stubs/semantic-release-npm",
     "undici": "^8.0.0"
   }
 }
