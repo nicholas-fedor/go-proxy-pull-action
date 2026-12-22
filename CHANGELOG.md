@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Resolve dependency audit findings by @nicholas-fedor in [#281](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/281)
 - Correct invalid config and automerge behavior by @nicholas-fedor in [#278](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/278)
 - Update github/codeql-action action to v4.39.1 by @renovate[bot] in [#275](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/275)
 - Update commitlint monorepo to v21.2.4 by @renovate[bot] in [#273](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/273)
