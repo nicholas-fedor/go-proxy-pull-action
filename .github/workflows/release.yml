@@ -6,6 +6,11 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# Each run ends by merging a changelog commit into master. Runs take turns, so that commit cannot land
+# while another run is publishing.
+concurrency:
+  group: release
+
 permissions: read-all
 
 jobs:
@@ -22,6 +27,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # A run that waited its turn starts behind master, and semantic-release only publishes from
+          # the latest commit.
+          ref: master
           fetch-depth: 0
           persist-credentials: true
 

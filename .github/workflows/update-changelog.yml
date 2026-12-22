@@ -23,6 +23,7 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: master
           fetch-depth: 0
           persist-credentials: false
 
@@ -36,7 +37,17 @@ jobs:
           config: cliff.toml
           args: --verbose
 
+      - name: Check for Changes
+        id: check
+        run: |
+          if [ -n "$(git status --porcelain CHANGELOG.md)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create Pull Request for Changelog
+        if: steps.check.outputs.changed == 'true'
         id: create_pr
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
