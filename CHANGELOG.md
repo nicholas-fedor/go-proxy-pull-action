@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update github actions by @renovate[bot] in [#292](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/292)
 - Update dependency @semantic-release/github to v12.0.11 by @renovate[bot] in [#279](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/279)
 
 ## [1.1.53] - 2026-12-22
