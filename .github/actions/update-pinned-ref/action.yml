@@ -47,7 +47,7 @@ runs:
 
     - name: Create or update pull request
       id: cpr
-      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
       with:
         token: ${{ inputs.token || github.token }}
         commit-message: "docs(readme): update pinned action ref"
@@ -62,7 +62,7 @@ runs:
 
     - name: Enable auto-merge
       if: steps.cpr.outputs.pull-request-operation != ''
-      uses: peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d
+      uses: peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d # v3.0.0
       with:
         token: ${{ inputs.token || github.token }}
         pull-request-number: ${{ steps.cpr.outputs.pull-request-number }}
