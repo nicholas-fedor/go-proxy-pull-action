@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Chores
+
+- Update dependency @semantic-release/github to v12.0.11 by @renovate[bot] in [#279](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/279)
+
 ## [1.1.53] - 2026-12-22
 
 ### Added
@@ -588,6 +594,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Compare Releases
 
+- [unreleased](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.53...HEAD)
 - [1.1.53](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.52...v1.1.53)
 - [1.1.52](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.51...v1.1.52)
 - [1.1.51](https://github.com/nicholas-fedor/go-proxy-pull-action/compare/v1.1.50...v1.1.51)
