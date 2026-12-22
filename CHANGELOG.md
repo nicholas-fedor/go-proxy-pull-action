@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update dependency node to v26 by @renovate[bot] in [#301](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/301)
+- Update semantic-release monorepo by @renovate[bot] in [#299](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/299)
 - Update dependency @types/node to v26.6.12 by @renovate[bot] in [#280](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/280)
 - Remove commitlint by @nicholas-fedor in [#297](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/297)
 - Update es-toolkit to v1.53.1 by @nicholas-fedor in [#296](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/296)
