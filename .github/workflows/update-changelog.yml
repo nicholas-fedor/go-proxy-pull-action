@@ -2,11 +2,7 @@
 name: Update Changelog
 
 on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - CHANGELOG.md
+  workflow_call:
   workflow_dispatch:
 
 permissions:

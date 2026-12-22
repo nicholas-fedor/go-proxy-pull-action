@@ -45,3 +45,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bunx semantic-release
+
+  # The changelog commit moves master forward, and semantic-release does not publish from a commit
+  # that is behind master. Running after the release keeps the commit from blocking a version.
+  changelog:
+    needs: release
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: $/.github/workflows/update-changelog.yml
