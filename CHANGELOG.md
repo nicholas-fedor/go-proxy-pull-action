@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add version comments to composite action pins by @nicholas-fedor in [#283](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/283)
+
 ### Chores
 
 - Resolve dependency audit findings by @nicholas-fedor in [#281](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/281)
