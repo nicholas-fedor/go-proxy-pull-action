@@ -1,15 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices",
-    ":enableVulnerabilityAlerts"
+    "config:best-practices"
   ],
-  "dependencyDashboard": true,
-  "automerge": false,
+  "platformAutomerge": false,
   "packageRules": [
     {
-      "description": "Automerge non-major + security updates (minor/patch/digest/security)",
-      "matchUpdateTypes": ["minor", "patch", "digest", "security"],
+      "description": "Automerge minor, patch, and digest updates",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
     },
     {
@@ -17,10 +15,13 @@
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/**"],
       "groupName": "GitHub Actions",
-      "groupSlug": "github-actions",
       "semanticCommitType": "ci"
     }
   ],
+  "vulnerabilityAlerts": {
+    "description": "Automerge security updates of any type, including major",
+    "automerge": true
+  },
   "lockFileMaintenance": {
     "automerge": true
   }
