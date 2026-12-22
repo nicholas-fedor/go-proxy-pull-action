@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Run releases one at a time from the latest master by @nicholas-fedor in [#303](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/303)
+
 ### Chores
 
 - Update dependency node to v26 by @renovate[bot] in [#301](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/301)
