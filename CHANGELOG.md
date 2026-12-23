@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Pin the bun version by @nicholas-fedor in [#309](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/309)
 - Build the bundle before releasing by @nicholas-fedor in [#307](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/307)
 - Skip tests for generated file updates by @nicholas-fedor in [#305](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/305)
 - Run releases one at a time from the latest master by @nicholas-fedor in [#303](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/303)
