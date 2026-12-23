@@ -36,8 +36,10 @@ jobs:
       - name: Install Dependencies
         run: bun install
 
-      - name: Audit Dependencies
-        run: bun audit
+      # A vulnerable development tool does not affect the bundle, so it does not block a release. The
+      # Test workflow audits every dependency.
+      - name: Audit Bundled Dependencies
+        run: bun audit --prod
 
       - name: Run Build
         run: bun run build
