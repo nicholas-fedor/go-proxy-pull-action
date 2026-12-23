@@ -10,13 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Pin the examples to the latest release by @nicholas-fedor in [#311](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/311)
 - Pin the bun version by @nicholas-fedor in [#309](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/309)
 - Build the bundle before releasing by @nicholas-fedor in [#307](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/307)
 - Skip tests for generated file updates by @nicholas-fedor in [#305](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/305)
 - Run releases one at a time from the latest master by @nicholas-fedor in [#303](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/303)
+- Update the changelog after the release finishes by @nicholas-fedor in [#293](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/293)
 
 ### Chores
 
+- Narrow the rule that skips changelog updates by @nicholas-fedor in [#312](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/312)
 - Update dependency node to v26 by @renovate[bot] in [#301](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/301)
 - Update semantic-release monorepo by @renovate[bot] in [#299](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/299)
 - Update dependency @types/node to v26.6.12 by @renovate[bot] in [#280](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/280)
@@ -56,6 +59,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lock file maintenance by @renovate[bot] in [#247](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/247)
 
 ## [1.1.52] - 2026-09-29
+
+### Changed
+
+- Skip commit lint for automated changelog PRs by @nicholas-fedor in [#238](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/238)
 
 ### Chores
 
