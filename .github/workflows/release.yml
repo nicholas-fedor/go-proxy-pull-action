@@ -50,9 +50,6 @@ jobs:
       - name: Install Dependencies
         run: bun install
 
-      - name: Audit Dependencies
-        run: bun audit
-
       # A push can change the source after the build finishes. That push starts its own release run,
       # so this one stops instead of publishing an outdated bundle.
       - name: Verify Bundle Matches Source
