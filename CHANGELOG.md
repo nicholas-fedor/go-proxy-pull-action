@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Skip tests for generated file updates by @nicholas-fedor in [#305](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/305)
 - Run releases one at a time from the latest master by @nicholas-fedor in [#303](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/303)
 
 ### Chores
