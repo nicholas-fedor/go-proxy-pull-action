@@ -14,7 +14,16 @@ concurrency:
 permissions: read-all
 
 jobs:
+  # Users run the bundle committed at the released version, so a rebuilt bundle has to reach master
+  # before the release.
+  build:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: $/.github/workflows/build.yml
+
   release:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -27,8 +36,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # A run that waited its turn starts behind master, and semantic-release only publishes from
-          # the latest commit.
+          # Master moves when the build merges a new bundle or an earlier run merges its changelog.
+          # semantic-release only publishes from the latest commit.
           ref: master
           fetch-depth: 0
           persist-credentials: true
@@ -43,6 +52,16 @@ jobs:
 
       - name: Audit Dependencies
         run: bun audit
+
+      # A push can change the source after the build finishes. That push starts its own release run,
+      # so this one stops instead of publishing an outdated bundle.
+      - name: Verify Bundle Matches Source
+        run: |
+          bun run build
+          if ! git diff --exit-code --stat -- dist/index.js; then
+            echo "::error::dist/index.js does not match the source on master."
+            exit 1
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

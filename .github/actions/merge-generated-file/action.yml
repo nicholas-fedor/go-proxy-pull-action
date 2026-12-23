@@ -1,0 +1,75 @@
+name: Merge Generated File
+
+description: Merges a regenerated file into the checked out branch through a pull request, and waits for the merge
+
+author: nicholas-fedor
+
+inputs:
+  path:
+    description: Path of the generated file. Nothing happens when it is unchanged.
+    required: true
+  branch:
+    description: Pull request branch
+    required: true
+  title:
+    description: Pull request title and commit message
+    required: true
+  body:
+    description: Pull request description
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check for Changes
+      id: check
+      shell: bash
+      env:
+        FILE_PATH: ${{ inputs.path }}
+      run: |
+        if [ -n "$(git status --porcelain -- "${FILE_PATH}")" ]; then
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Create Pull Request
+      if: steps.check.outputs.changed == 'true'
+      id: create_pr
+      uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      with:
+        token: ${{ github.token }}
+        add-paths: ${{ inputs.path }}
+        branch: ${{ inputs.branch }}
+        author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+        committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+        sign-commits: true
+        title: ${{ inputs.title }}
+        commit-message: ${{ inputs.title }}
+        body: ${{ inputs.body }}
+        delete-branch: true
+
+    - name: Merge Pull Request
+      if: steps.create_pr.outputs.pull-request-number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PULL_REQUEST_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+      run: |
+        # GitHub rejects auto-merge for a pull request that is ready to merge right away.
+        if ! gh pr merge --auto --squash "${PULL_REQUEST_NUMBER}"; then
+          echo "Auto-merge is unavailable. Merging the pull request directly."
+          gh pr merge --squash "${PULL_REQUEST_NUMBER}"
+        fi
+
+        # Auto-merge returns before the merge happens. Check every 5 seconds for up to 5 minutes.
+        for _ in {1..60}; do
+          state="$(gh pr view "${PULL_REQUEST_NUMBER}" --json state --jq .state || true)"
+          if [ "${state}" = "MERGED" ]; then
+            exit 0
+          fi
+          sleep 5
+        done
+
+        echo "::error::Pull request #${PULL_REQUEST_NUMBER} did not merge within 5 minutes."
+        exit 1
