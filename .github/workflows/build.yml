@@ -2,12 +2,7 @@
 name: Build
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - src/**
-      - package.json
-      - bun.lock
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -29,6 +24,7 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: master
           fetch-depth: 0
           persist-credentials: false
 
@@ -46,33 +42,10 @@ jobs:
       - name: Run Build
         run: bun run build
 
-      - name: Check for Changes
-        id: check
-        run: |
-          if [ -n "$(git status --porcelain dist/index.js)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create Pull Request
-        if: steps.check.outputs.changed == 'true'
-        id: create_pr
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      - name: Merge Rebuilt Bundle
+        uses: $/.github/actions/merge-generated-file
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist/index.js
           branch: chore/rebuild-dist
-          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          sign-commits: true
           title: "chore: rebuild dist/index.js"
-          commit-message: "chore: rebuild dist/index.js"
           body: "Automated rebuild of dist/index.js after source changes."
-          delete-branch: true
-
-      - name: Enable PR Auto-Merge
-        if: steps.create_pr.outputs.pull-request-number
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULL_REQUEST_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
-        run: gh pr merge --auto --squash "${PULL_REQUEST_NUMBER}"

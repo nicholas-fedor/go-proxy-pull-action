@@ -14,7 +14,16 @@ concurrency:
 permissions: read-all
 
 jobs:
+  # Users run the bundle committed at the released version, so a rebuilt bundle has to reach master
+  # before the release.
+  build:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: $/.github/workflows/build.yml
+
   release:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -27,8 +36,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # A run that waited its turn starts behind master, and semantic-release only publishes from
-          # the latest commit.
+          # Master moves when the build merges a new bundle or an earlier run merges its changelog.
+          # semantic-release only publishes from the latest commit.
           ref: master
           fetch-depth: 0
           persist-credentials: true

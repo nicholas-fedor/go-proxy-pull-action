@@ -37,37 +37,10 @@ jobs:
           config: cliff.toml
           args: --verbose
 
-      - name: Check for Changes
-        id: check
-        run: |
-          if [ -n "$(git status --porcelain CHANGELOG.md)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create Pull Request for Changelog
-        if: steps.check.outputs.changed == 'true'
-        id: create_pr
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      - name: Merge Updated Changelog
+        uses: $/.github/actions/merge-generated-file
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          path: CHANGELOG.md
           branch: docs/update-changelog
-          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          sign-commits: true
           title: "docs(changelog): update changelog"
-          commit-message: "docs(changelog): update changelog"
           body: "Automated changelog update"
-          delete-branch: true
-
-      - name: Enable auto-merge
-        if: "${{ steps.create_pr.outputs.pull-request-number }}"
-        run: |
-          pr_number="${{ steps.create_pr.outputs.pull-request-number }}"
-          if ! gh pr merge --auto --squash "$pr_number"; then
-            echo "Auto-merge is unavailable; merging the clean pull request directly"
-            gh pr merge --squash "$pr_number"
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
