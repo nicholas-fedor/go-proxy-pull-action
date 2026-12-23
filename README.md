@@ -15,6 +15,9 @@ By default this uses the module proxy HTTP protocol (`.info` then `.mod`) so it 
 
 ## Usage
 
+The examples pin the action to the commit of its latest release.
+Renovate or Dependabot can keep that pin up to date in your workflows.
+
 ### Tag push
 
 ```yaml
@@ -30,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pull new module version
-        uses: nicholas-fedor/go-proxy-pull-action@v1
+        uses: nicholas-fedor/go-proxy-pull-action@7fcb5cd7b8b2fa914b53a1bbcc171705649c20dc # v1.1.53
 ```
 
 ### Reusable workflow / workflow_call
@@ -43,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pull new module version
-        uses: nicholas-fedor/go-proxy-pull-action@v1
+        uses: nicholas-fedor/go-proxy-pull-action@7fcb5cd7b8b2fa914b53a1bbcc171705649c20dc # v1.1.53
         with:
           version: ${{ github.ref_name }}
 ```
@@ -252,7 +255,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pull new module version
-        uses: nicholas-fedor/go-proxy-pull-action@v1
+        uses: nicholas-fedor/go-proxy-pull-action@7fcb5cd7b8b2fa914b53a1bbcc171705649c20dc # v1.1.53
         with:
           goproxy: https://proxy.example.com,direct
           import_path: example.com/myproject

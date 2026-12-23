@@ -5,9 +5,10 @@ on:
   push:
     branches: [master]
   pull_request:
-    # Automated PRs that only update these generated files merge before their test run can start.
+    # Automated PRs that only update these files merge before their test run can start.
     paths-ignore:
       - CHANGELOG.md
+      - README.md
       - dist/**
 
 permissions:
