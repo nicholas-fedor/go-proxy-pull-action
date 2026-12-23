@@ -53,6 +53,16 @@ jobs:
       - name: Audit Dependencies
         run: bun audit
 
+      # A push can change the source after the build finishes. That push starts its own release run,
+      # so this one stops instead of publishing an outdated bundle.
+      - name: Verify Bundle Matches Source
+        run: |
+          bun run build
+          if ! git diff --exit-code --stat -- dist/index.js; then
+            echo "::error::dist/index.js does not match the source on master."
+            exit 1
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
