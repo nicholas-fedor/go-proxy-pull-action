@@ -2,30 +2,15 @@
 name: Update Pinned Ref
 
 on:
+  workflow_call:
   workflow_dispatch:
-    inputs:
-      repo-owner:
-        description: Repository owner
-        required: true
-        default: nicholas-fedor
-      repo-name:
-        description: Repository name
-        required: true
-        default: go-proxy-pull-action
-      sha:
-        description: Specific commit SHA to use (optional, will fetch latest if not provided)
-        required: false
-      readme-path:
-        description: Path to README.md
-        required: false
-        default: README.md
-  repository_dispatch:
-    types: [release]
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
-  update-ref:
+  readme:
+    name: Pin README examples
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -39,14 +24,28 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          ref: master
           persist-credentials: false
 
-      - name: Update Pinned ref in README
-        uses: ./.github/actions/update-pinned-ref
+      - name: Pin Examples to the Latest Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="$(gh release view --json tagName --jq .tagName)"
+          sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${version}" --jq .sha)"
+          pinned="${GITHUB_REPOSITORY}@${sha} # ${version}"
+
+          sed -i -E "s|${GITHUB_REPOSITORY}@[0-9a-f]{40} # \S+|${pinned}|" README.md
+
+          if grep -F "${GITHUB_REPOSITORY}@" README.md | grep -vF "${pinned}"; then
+            echo "::error::README.md has examples that are not pinned as <commit> # <version>."
+            exit 1
+          fi
+
+      - name: Merge Updated README
+        uses: $/.github/actions/merge-generated-file
         with:
-          repo-owner: ${{ github.event.inputs.repo-owner || github.event.client_payload.repo-owner }}
-          repo-name: ${{ github.event.inputs.repo-name || github.event.client_payload.repo-name }}
-          sha: ${{ github.event.inputs.sha || github.event.client_payload.sha }}
-          readme-path: ${{ github.event.inputs.readme-path || github.event.client_payload.readme-path }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          path: README.md
+          branch: docs/update-pinned-ref
+          title: "docs(readme): update pinned action ref"
+          body: "Automated update of the README examples to the latest release."

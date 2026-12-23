@@ -6,7 +6,7 @@ on:
     branches: [master]
   workflow_dispatch:
 
-# Each run ends by merging a changelog commit into master. Runs take turns, so that commit cannot land
+# Each run ends by merging automated commits into master. Runs take turns, so those commits cannot land
 # while another run is publishing.
 concurrency:
   group: release
@@ -73,10 +73,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bunx semantic-release
 
-  # The changelog commit moves master forward, and semantic-release does not publish from a commit
-  # that is behind master. Running after the release keeps the commit from blocking a version.
-  changelog:
+  # The jobs below merge commits into master, and semantic-release does not publish from a commit
+  # that is behind master. Running after the release keeps those commits from blocking a version.
+  readme:
     needs: release
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: $/.github/workflows/update-pinned-ref.yml
+
+  changelog:
+    needs: readme
     if: ${{ !cancelled() }}
     permissions:
       contents: write
