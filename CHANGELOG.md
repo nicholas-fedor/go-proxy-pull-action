@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update codecov/codecov-action action to v7.2.0 by @renovate[bot] in [#318](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/318)
 - Narrow the rule that skips changelog updates by @nicholas-fedor in [#312](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/312)
 - Update dependency node to v26 by @renovate[bot] in [#301](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/301)
 - Update semantic-release monorepo by @renovate[bot] in [#299](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/299)
