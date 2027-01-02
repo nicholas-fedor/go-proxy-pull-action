@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update copyright year to 2027 by @nicholas-fedor in [#324](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/324)
 - Update peter-evans/create-pull-request action to v8.1.6 by @renovate[bot] in [#322](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/322)
 - Update peter-evans/create-pull-request action to v8.1.5 by @renovate[bot] in [#320](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/320)
 - Update codecov/codecov-action action to v7.2.0 by @renovate[bot] in [#318](https://github.com/nicholas-fedor/go-proxy-pull-action/pull/318)
